@@ -6,7 +6,7 @@ Prototipe sistem pengunci pintu berbasis pola ritme ketukan sentuh (*knock patte
 
 ## Anggota Tim
 
-| Bagas Mandala Putra Mianta | 101022400267 | *Project Lead* & Perangkat Lunak FreeRTOS (arsitektur *task*, `xModelMutex`, NVS Flash, kontrol Serial) |
+| Bagas Mandala Putra Mianta | 101022400267 | Perangkat Lunak FreeRTOS (arsitektur *task*, `xModelMutex`, NVS Flash, kontrol Serial) |
 | Ammar Haekal Zimraan | 101022400085 | Perangkat Keras & Simulasi Wokwi (ESP32, sensor TTP223, relay, LED, *buzzer*, catu daya, pengujian fisik) |
 | Najhan Fikri | 101022400116 | TinyML, Pengujian & Dokumentasi (dataset pola ketukan, pelatihan/evaluasi model TinyML, dokumentasi repo & laporan) |
 
