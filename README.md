@@ -1,12 +1,11 @@
 # Sistem Autentikasi Keamanan Pintu Berbasis Pola Ketukan (ESP32, FreeRTOS & TinyML)
 
-**Tugas Besar Sistem Tertanam — S1 Teknik Elektro, Telkom University**
+**Tugas Besar Sistem Tertanam**
 
 Prototipe sistem pengunci pintu berbasis pola ritme ketukan sentuh (*knock pattern*) yang berjalan secara lokal (*on-device*) menggunakan mikrokontroler **ESP32**, dijadwalkan secara *real-time* dengan **FreeRTOS**, dan mengklasifikasikan pola ketukan menggunakan model **TinyML**.
 
 ## Anggota Tim
 
-| Nama Lengkap | NIM | Peran |
 | Bagas Mandala Putra Mianta | 101022400267 | *Project Lead* & Perangkat Lunak FreeRTOS (arsitektur *task*, `xModelMutex`, NVS Flash, kontrol Serial) |
 | Ammar Haekal Zimraan | 101022400085 | Perangkat Keras & Simulasi Wokwi (ESP32, sensor TTP223, relay, LED, *buzzer*, catu daya, pengujian fisik) |
 | Najhan Fikri | 101022400116 | TinyML, Pengujian & Dokumentasi (dataset pola ketukan, pelatihan/evaluasi model TinyML, dokumentasi repo & laporan) |
@@ -25,7 +24,6 @@ Kunci fisik dan kode PIN rentan hilang, diduplikasi, atau diintip (*shoulder sur
 
 ## Arsitektur *Task* FreeRTOS
 
-| Nama *Task* | Peran Utama | Jenis Pemicu | Batasan Waktu (*Deadline*) |
 | `TaskKnockCapture` | Menangkap *timestamp* ketukan, *debounce*, membentuk vektor interval, mengirim ke `Queue` | Berbasis kejadian (*event-driven*) | *Hard*: ≤ 20 ms per pulsa |
 | `TaskTinyMLInference` | Mengambil `xModelMutex`, menjalankan inferensi TinyML lokal, mengirim keputusan ke `Queue` aktuator | Berbasis kejadian (*event-driven*) | *Soft*: ≤ 100 ms (target ≤ 50 ms) |
 | `TaskDoorActuator` | Mengendalikan relay/solenoid, LED hijau, LED merah, dan *buzzer* | Berbasis kejadian (*event-driven*) | *Hard*: respons ≤ 200 ms, *auto-relock* 3 s ± 0,2 s |
@@ -34,7 +32,6 @@ Kunci fisik dan kode PIN rentan hilang, diduplikasi, atau diintip (*shoulder sur
 
 ## Pemetaan Perangkat Keras & Pin ESP32
 
-| Komponen | Pin ESP32 | Catatan Simulasi Wokwi |
 | Sensor sentuh kapasitif TTP223 | GPIO 4 | Dipetakan ke *pushbutton* + resistor *pull-down* 10 kΩ |
 | Modul relay 1-*channel* 5 V + solenoid 12 V | GPIO 16 | Relay + LED hijau indikator |
 | LED merah + resistor 220 Ω | GPIO 17 | Indikator akses ditolak |
